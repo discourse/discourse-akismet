@@ -6,13 +6,20 @@
 
 sv:
   site_settings:
+    akismet_enabled: 'Aktivera automatisk skräppostkontroll?'
     akismet_api_key: 'Akismet API-nyckel för skräppostkontroll'
     akismet_transmit_email: "Skicka avsändarens e-postadress till Akismet när skräppost bekräftas"
     skip_akismet_trust_level: "Skicka inte in inlägg till Akismet om användaren har denna förtroendenivå eller högre."
+    skip_akismet_groups: "Skicka inte inlägg till Akismet om användaren tillhör någon av de här grupperna."
     skip_akismet_posts: "Skicka inte in inlägg till Akismet om en användare har publicerat detta många gånger."
     akismet_notify_user: "Avisera användaren när Akismet tillfälligt har dolt ett inlägg."
     akismet_review_users: "Skicka TL0-användarbiografi till Akismet för skräppostkontroll."
     review_tl1_users_first_post: "Granska alltid en TL1-användares första inlägg."
+    review_tl1_users_first_post_voting_comment: "Granska alltid den första kommentaren i ett frågeämne från en TL1-användare."
+    anti_spam_service: "Tjänst för skräppostkontroll"
+    netease_secret_id: "Hemligt API-ID för NetEase"
+    netease_secret_key: "Hemlig API-nyckel för NetEase"
+    netease_business_id: "Företags-ID för NetEase"
   akismet:
     delete_reason: "har av %{performed_by} fastställts vara en avsändare av skräppost"
   discourse_akismet:
@@ -20,14 +27,30 @@ sv:
       actions:
         confirm_spam:
           title: "Bekräfta skräppost"
+          description: "Ta bort inlägget och rapportera det som skräppost till Akismet"
+          complete: "Inlägget har tagits bort och markerats som skräppost"
         not_spam:
           title: "Nej"
+          description: "Markera som ej skräppost"
+          complete: "Bedömt som ej skräppost"
         confirm_suspend:
           title: "Stäng av användaren"
+          description: "Stäng av användaren och ta bort skräppostinlägget"
+          complete: "Användaren har stängts av och inlägget har tagits bort"
         ignore:
           title: "Ignorera"
+          description: "Ignorera flaggan utan att skicka återkoppling till Akismet"
+          complete: "Akismet-flaggan har ignorerats"
         delete_user:
+          title: "Ta bort användare"
+          description: "Ta bort den här användaren från forumet"
           complete: "Användare raderad"
+        delete_user_block:
+          title: "Ta bort och blockera"
+          description: "Ta bort användaren och blockera personens IP-adress och e-postadress"
+          complete: "Användaren har tagits bort och blockerats"
+        akismet_actions:
+          bundle_title: "Åtgärder för Akismet"
   reviewables:
     reasons:
       akismet_spam_post: "Akismet flaggade detta inlägg som potentiell skräppost. Se mer under %{link}."
