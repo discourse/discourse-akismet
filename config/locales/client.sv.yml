@@ -5,6 +5,11 @@
 # https://translate.discourse.org/
 
 sv:
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          discourse_akismet: "Discourse Akismet"
   js:
     admin:
       logs:
@@ -20,11 +25,14 @@ sv:
       confirm_spam: "Ta bort inlägg"
       confirm_spam_description: "Godkänn flaggan, ta bort inlägget och skicka feedback till Akismet."
       not_spam: "Nej"
+      not_spam_description: "Markera som ej skräppost"
+      not_spam_complete: "Bedömt som ej skräppost"
       confirm_delete: "Bekräfta skräppost och radera användare"
       confirm_suspend: "Stäng av användare"
       confirm_suspend_description: "Godkänn flaggning och stäng av användaren."
       dismiss: "Avfärda"
       ignore: "Ignorera"
+      ignore_description: "Ignorera flaggan utan att skicka återkoppling till Akismet"
       reviewable_delete_prompt: "Är du säker på att du vill radera den här användaren? Detta kommer att ta bort användarens alla inlägg och blockera användarens e-postadress och IP-adress."
       topic_deleted: "Vårt automatiska skräppostfilter Akismet har tillfälligt dolt det här ämnet."
       user_state:
@@ -46,3 +54,7 @@ sv:
           noun: "inlägg"
         reviewable_akismet_user:
           title: "Akismet-flaggad användare"
+          noun: "användarprofil"
+        reviewable_akismet_post_voting_comment:
+          title: "Akismet-flaggad kommentar i ett frågeämne"
+          noun: "kommentar i ett frågeämne"
