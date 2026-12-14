@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "excon"
-
 class Akismet
   class Error < StandardError
   end
@@ -131,11 +129,11 @@ class Akismet
       response = post("comment-check", body)
       response_body = response.body
 
-      if response.is_a?(Excon::Response) && response.get_header(ERROR_HEADER)
+      if response.headers[ERROR_HEADER]
         api_error = {}
-        api_error[:error] = response.get_header("X-akismet-error")
-        api_error[:code] = response.get_header("X-akismet-alert-code")
-        api_error[:msg] = response.get_header("X-akismet-alert-msg")
+        api_error[:error] = response.headers["X-akismet-error"]
+        api_error[:code] = response.headers["X-akismet-alert-code"]
+        api_error[:msg] = response.headers["X-akismet-alert-msg"]
 
         return "error", api_error.compact
       end
@@ -186,36 +184,20 @@ class Akismet
       body[:comment_content] = body[:comment_content].strip[0..31_999] if body[:comment_content]
 
       response =
-        Excon.post(
-          "#{@api_url}/#{path}",
-          body: body.merge(blog: @base_url).to_query,
-          headers: {
-            "Content-Type" => "application/x-www-form-urlencoded",
-            "User-Agent" => self.class.user_agent_string,
-          },
-        )
+        Faraday
+          .new { |f| f.adapter FinalDestination::FaradayAdapter }
+          .post(
+            "#{@api_url}/#{path}",
+            body.merge(blog: @base_url).to_query,
+            {
+              "Content-Type" => "application/x-www-form-urlencoded",
+              "User-Agent" => self.class.user_agent_string,
+            },
+          )
 
-      raise Akismet::Error.new(response.status_line) if response.status != 200
-
-      response
-    end
-
-    def post_voting_comment(path, body)
-      # Send a maximum of 32000 chars which is the default for
-      # maximum post length site settings.
-      body[:comment_content] = body[:comment_content].strip[0..31_999] if body[:comment_content]
-
-      response =
-        Excon.post_voting_comment(
-          "#{@api_url}/#{path}",
-          body: body.merge(blog: @base_url).to_query,
-          headers: {
-            "Content-Type" => "application/x-www-form-urlencoded",
-            "User-Agent" => self.class.user_agent_string,
-          },
-        )
-
-      raise Akismet::Error.new(response.status_line) if response.status != 200
+      if response.status != 200
+        raise Akismet::Error.new("#{response.status} #{response.reason_phrase}")
+      end
 
       response
     end
