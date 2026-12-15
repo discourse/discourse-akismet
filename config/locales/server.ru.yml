@@ -27,12 +27,20 @@ ru:
       actions:
         confirm_spam:
           title: "Подтвердить спам"
+          description: "Удалить сообщение и сообщить Akismet, что это спам"
+          complete: "Сообщение удалено и помечено как спам"
         not_spam:
           title: "Нет"
+          description: "Пометить как не спам"
+          complete: "Помечено как не спам"
         confirm_suspend:
           title: "Блокировка пользователя"
+          description: "Заблокировать пользователя и удалить спам-сообщение"
+          complete: "Пользователь заблокирован, сообщение удалено"
         ignore:
           title: "Игнорировать"
+          description: "Игнорировать жалобу, не отправляя отзыв"
+          complete: "Жалоба Akismet проигнорирована"
         delete_user:
           title: "Удалить пользователя"
           description: "Удалить этого пользователя с форума"
@@ -41,6 +49,8 @@ ru:
           title: "Удалить и заблокировать"
           description: "Удалить пользователя и заблокировать его IP/адрес электронной почты"
           complete: "Пользователь удален и заблокирован"
+        akismet_actions:
+          bundle_title: "Действия Akismet"
   reviewables:
     reasons:
       akismet_spam_post: "Akismet пометил это сообщение как потенциальный спам. Подробная информация содержится по ссылке %{link}."
