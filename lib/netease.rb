@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "excon"
-
 class Netease
   MAXIMUM_CONTENT_LENGTH = 9999
 
@@ -217,16 +215,16 @@ class Netease
 
     def post(path, body)
       response =
-        Excon.post(
-          "#{API_BASE_URL}/#{path}",
-          body: body.to_query,
-          headers: {
+        FinalDestination::HTTP.post(
+          URI("#{API_BASE_URL}/#{path}"),
+          body.to_query,
+          {
             "Content-Type" => "application/x-www-form-urlencoded",
             "User-Agent" => self.class.user_agent_string,
           },
         )
 
-      raise Netease::Error.new(response.status_line) if [200, 201].exclude?(response.status)
+      raise Netease::Error.new("HTTP #{response.code}") if [200, 201].exclude?(response.code.to_i)
 
       response
     end
