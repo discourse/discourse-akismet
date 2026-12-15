@@ -129,11 +129,11 @@ class Akismet
       response = post("comment-check", body)
       response_body = response.body
 
-      if response.headers[ERROR_HEADER]
+      if response[ERROR_HEADER]
         api_error = {}
-        api_error[:error] = response.headers["X-akismet-error"]
-        api_error[:code] = response.headers["X-akismet-alert-code"]
-        api_error[:msg] = response.headers["X-akismet-alert-msg"]
+        api_error[:error] = response["X-akismet-error"]
+        api_error[:code] = response["X-akismet-alert-code"]
+        api_error[:msg] = response["X-akismet-alert-msg"]
 
         return "error", api_error.compact
       end
@@ -143,7 +143,7 @@ class Akismet
           if response_body == "invalid"
             INVALID_CREDENTIALS
           else
-            response.headers[DEBUG_HEADER] || UNKNOWN_ERROR_MESSAGE
+            response[DEBUG_HEADER] || UNKNOWN_ERROR_MESSAGE
           end
 
         raise Akismet::Error.new(debug_help)
@@ -184,20 +184,16 @@ class Akismet
       body[:comment_content] = body[:comment_content].strip[0..31_999] if body[:comment_content]
 
       response =
-        Faraday
-          .new { |f| f.adapter FinalDestination::FaradayAdapter }
-          .post(
-            "#{@api_url}/#{path}",
-            body.merge(blog: @base_url).to_query,
-            {
-              "Content-Type" => "application/x-www-form-urlencoded",
-              "User-Agent" => self.class.user_agent_string,
-            },
-          )
+        FinalDestination::HTTP.post(
+          URI("#{@api_url}/#{path}"),
+          body.merge(blog: @base_url).to_query,
+          {
+            "Content-Type" => "application/x-www-form-urlencoded",
+            "User-Agent" => self.class.user_agent_string,
+          },
+        )
 
-      if response.status != 200
-        raise Akismet::Error.new("#{response.status} #{response.reason_phrase}")
-      end
+      raise Akismet::Error.new("HTTP #{response.code}") if response.code.to_i != 200
 
       response
     end
