@@ -40,7 +40,7 @@ describe DiscourseAkismet::PostVotingCommentsBouncer do
         expect(result[:blog]).to eq(Discourse.base_url)
       end
 
-      it "will omit email if the site setting is enabled" do
+      it "omits email if the site setting is enabled" do
         SiteSetting.akismet_transmit_email = false
         result = bouncer.args_for(comment, "check")
         expect(result[:comment_author_email]).to be_blank
@@ -64,7 +64,7 @@ describe DiscourseAkismet::PostVotingCommentsBouncer do
           end
         end
 
-        it "will munge the args before returning them" do
+        it "munges the args before returning them" do
           result = bouncer.args_for(comment, "check")
           expect(result[:user_agent]).to be_blank
           expect(result[:comment_author]).to eq("CUSTOM: #{comment.user.username}")

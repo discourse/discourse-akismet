@@ -6,6 +6,7 @@ RSpec.describe Jobs::CheckAkismetPostVotingComment do
   fab!(:post_voting_comment) { Fabricate(:post_voting_comment, post: post) }
 
   before { SiteSetting.akismet_enabled = true }
+
   describe "#execute" do
     subject(:check_akismet_post_voting_comment) { described_class.new }
 

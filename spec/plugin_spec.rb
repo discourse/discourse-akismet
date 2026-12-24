@@ -278,12 +278,12 @@ describe Plugin::Instance do
       end
     end
 
-    it "acts on all reviewables belonging to spammer" do
+    it "acts on all reviewables belonging to spammer when the flagged post is actioned" do
       ReviewableFlaggedPost.find_by(target: flagged_post).perform(Fabricate(:admin), :delete_user)
       expect(Jobs::UpdateAkismetStatus.jobs.count).to eq(2)
     end
 
-    it "acts on all reviewables belonging to spammer" do
+    it "acts on all reviewables belonging to spammer when the Akismet post is actioned" do
       ReviewableAkismetPost.find_by(target: akismet_post).perform(Fabricate(:admin), :delete_user)
       expect(Jobs::UpdateAkismetStatus.jobs.count).to eq(2)
     end

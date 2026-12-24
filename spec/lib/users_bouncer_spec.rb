@@ -178,6 +178,7 @@ RSpec.describe DiscourseAkismet::UsersBouncer do
 
     context "with netease" do
       let(:client_name) { "Netease::Client" }
+
       before do
         SiteSetting.anti_spam_service = DiscourseAkismet::AntiSpamService::NETEASE
         SiteSetting.netease_secret_id = "netease_id"

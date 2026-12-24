@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 describe Jobs::CleanOldAkismetCustomFields do
-  it "works" do
+  it "removes old Akismet custom fields" do
     SiteSetting.akismet_enabled = true
 
     post = Fabricate(:post)
