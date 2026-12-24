@@ -37,7 +37,7 @@ describe Akismet do
   end
 
   describe "#comment_check" do
-    it "should return 'spam' if the post is spam" do
+    it "returns 'spam' if the post is spam" do
       stub_request(:post, "https://akismetkey.rest.akismet.com/1.1/comment-check").to_return(
         status: 200,
         body: "true",
@@ -46,7 +46,7 @@ describe Akismet do
       expect(client.comment_check(post_args)).to eq("spam")
     end
 
-    it "should return 'ham' if the post is not spam" do
+    it "returns 'ham' if the post is not spam" do
       stub_request(:post, "https://akismetkey.rest.akismet.com/1.1/comment-check").to_return(
         status: 200,
         body: "false",
@@ -55,7 +55,7 @@ describe Akismet do
       expect(client.comment_check(post_args)).to eq("ham")
     end
 
-    it "should raise an error with the right message if response is not valid" do
+    it "raises an error with the right message if response is not valid" do
       stub_request(:post, "https://akismetkey.rest.akismet.com/1.1/comment-check").to_return(
         status: 200,
         body: "Some unknown error",
@@ -82,12 +82,12 @@ describe Akismet do
   end
 
   describe "#submit_feedback" do
-    it "won't submit feedback if `comment_content` is empty" do
+    it "does not submit feedback if `comment_content` is empty" do
       expect(client.submit_feedback("spam", {})).to eq(false)
     end
 
     shared_examples "sends feedback to Akismet and handles the response" do
-      it "should return true" do
+      it "returns true" do
         stub_request(:post, "https://akismetkey.rest.akismet.com/1.1/submit-#{feedback}").to_return(
           status: 200,
           body: Akismet::Client::VALID_SUBMIT_RESPONSE,
@@ -96,7 +96,7 @@ describe Akismet do
         expect(client.submit_feedback(feedback, post_args)).to eq(true)
       end
 
-      it "should raise the right error" do
+      it "raises the right error" do
         stub_request(:post, "https://akismetkey.rest.akismet.com/1.1/submit-#{feedback}").to_return(
           status: 200,
           body: "Some error",

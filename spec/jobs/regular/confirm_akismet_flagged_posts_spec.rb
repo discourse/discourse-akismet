@@ -32,6 +32,7 @@ RSpec.describe Jobs::ConfirmAkismetFlaggedPosts do
 
     context "when the post was already deleted" do
       before { reviewable.target.trash! }
+
       it "approves every flagged post" do
         expect { execute }.to change { reviewable.reload.approved? }.to eq(true)
       end
